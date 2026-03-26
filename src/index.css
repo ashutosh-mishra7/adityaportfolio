@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f1f5f9;
+    --foreground: #0f172a;
+    --primary: #2563eb;
+    --accent: #4f46e5;
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --primary: #60a5fa;
+    --accent: #818cf8;
+  }
+
+  html, body {
+    @apply bg-background text-foreground transition-colors duration-500;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Light mode glass */
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-slate-200 shadow-xl;
+  }
+  .dark .glass {
+    @apply bg-black/20 backdrop-blur-lg border-white/10 shadow-xl;
+  }
+
+  /* Light mode glass-card */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200 shadow-lg;
+  }
+  .dark .glass-card {
+    @apply bg-white/5 backdrop-blur-md border-white/10 shadow-lg;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+  }
+  .dark .text-gradient {
+    @apply from-blue-400 to-indigo-400;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.8);
+}
