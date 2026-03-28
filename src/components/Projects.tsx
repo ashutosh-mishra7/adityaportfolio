@@ -77,6 +77,8 @@ const Projects: React.FC = () => {
                       >
                         <Code size={18} />
                       </a>
+
+                      
                     )}
                     {project.liveUrl && project.liveUrl !== '#' && (
                       <a 
